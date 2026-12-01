@@ -1,29 +1,45 @@
 # AdbHelper
 
-AdbHelper 是一个用 Kotlin 和 Compose Multiplatform 编写的桌面工具，提供 Android 开发中常用的 ADB 操作。
+AdbHelper 是一款 Android 调试桌面工具。通过 USB 或 Wi-Fi 连接设备后，可以拖拽安装 APK、查看 Logcat、分析内存和管理应用文件。桌面端使用 Kotlin 和 Compose Multiplatform 编写。
 
-- 通过 USB 或 WiFi 连接设备。Android 11 及以上支持扫码和配对码。
-- 拖入 APK 安装应用，按包名停止、重启、清除数据或卸载应用。
-- 查看和过滤 Logcat，记录内存、导出堆转储和分析 HPROF。
-- 浏览、下载和删除应用目录中的设备文件，访问范围取决于设备权限。
-- 保存自定义命令，使用 `{packageName}` 和 `{deviceSerial}` 引用当前包名和设备。命令使用 `{opsEnv}` 时可在面板中填写对应的值。
+[下载 macOS 版（Apple Silicon）](https://github.com/etet2007/AdbHelper-public/releases/download/v1.0.0/AdbHelper-1.0.0-macos-arm64.dmg) · [项目主页](https://etet2007.github.io/AdbHelper-public/) · [发行说明](https://github.com/etet2007/AdbHelper-public/releases/tag/v1.0.0)
+
+## 下载与安装
+
+| 平台 | 安装方式 |
+| --- | --- |
+| macOS（Apple Silicon） | [AdbHelper 1.0.0 · DMG](https://github.com/etet2007/AdbHelper-public/releases/download/v1.0.0/AdbHelper-1.0.0-macos-arm64.dmg) · [SHA-256](https://github.com/etet2007/AdbHelper-public/releases/download/v1.0.0/AdbHelper-1.0.0-macos-arm64.dmg.sha256) |
+| Intel Mac、Windows、Linux | [从源码构建](#从源码运行) |
+
+1. 打开 DMG，将 AdbHelper 拖入「应用程序」。
+2. 安装 Android SDK Platform-Tools，将其加入 PATH，在终端运行 `adb version` 检查。[下载 Platform-Tools](https://developer.android.com/tools/releases/platform-tools)
+3. 在手机上启用 USB 调试，连接后确认授权。使用无线连接时请参照下方的配对说明。
+
+当前 DMG 尚未经过 Apple 公证，首次打开时 macOS 可能提示无法验证开发者。[Apple 支持说明](https://support.apple.com/zh-cn/102445)
+
+## 界面截图
+
+**应用操作** · 选择设备和包名，停止或重启应用，也可保存常用 ADB 命令。
+
+![AdbHelper 应用操作界面](docs/assets/app-operations.webp)
+
+**性能工具** · 记录内存峰值、导出堆转储、分析 HPROF 和查看电量统计。
+
+![AdbHelper 性能工具界面](docs/assets/performance.webp)
 
 ## 从源码运行
 
-准备 JDK 21，并安装 [Android SDK Platform-Tools](https://developer.android.com/tools/releases/platform-tools)。确保终端可以运行 `adb version`，连接 USB 设备时在手机上启用 USB 调试并确认授权。SMAP 分析还需要 Python 3。
+需要 JDK 21 和可执行的 `adb`。SMAP 分析还需要 Python 3。
 
 ```sh
 ./gradlew run
-```
-
-Windows 使用 `gradlew.bat run`。选择设备后，在「App Operations」中输入要操作的应用包名。可用 `adb shell pm list packages` 查询已安装应用的包名。点击「快捷命令」旁的加号可添加命令，例如 `adb shell pm path {packageName}`。
-
-```sh
 ./gradlew jvmTest
 ./gradlew packageDistributionForCurrentOS
 ```
 
-安装包输出到 `build/compose/binaries/main/`。请在目标系统上构建对应的 DMG、MSI 或 DEB。
+Windows 使用 `gradlew.bat`。在目标系统上构建对应的 DMG、MSI 或 DEB，输出位于 `build/compose/binaries/main/`。
+
+在「App Operations」中输入目标应用包名，可用 `adb shell pm list packages` 查询已安装应用。点击「快捷命令」旁的加号可添加命令，例如 `adb shell pm path {packageName}`。命令也可以引用 `{deviceSerial}` 和 `{opsEnv}`。
 
 ## WiFi ADB 连接安卓手机
 
@@ -33,7 +49,7 @@ Windows 使用 `gradlew.bat run`。选择设备后，在「App Operations」中�
 
 1. 在 Android 11 及以上手机打开「开发者选项 → 无线调试」。
 2. 在 AdbHelper 顶部点击「WiFi 连接」，默认显示「扫码连接」二维码。
-3. 手机点击系统无线调试页面中的「使用二维码配对设备」扫描。请从手机的系统无线调试页面发起扫码。
+3. 手机点击系统无线调试页面中的「使用二维码配对设备」扫描桌面上的二维码。
 4. AdbHelper 自动发现扫码手机、配对并连接，确认在线后自动选中手机。将 APK 拖入主界面即可安装，结果显示在控制台。
 
 二维码仅在内存中生成，配对密钥不会保存到配置或日志。二维码等待两分钟后过期，可点击「刷新二维码」重新生成；关闭或切换扫码页会停止等待当前二维码。
