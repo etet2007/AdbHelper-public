@@ -38,6 +38,34 @@ nav { display: flex; flex-wrap: wrap; gap: .7rem 1.6rem; }
 nav a, .site-footer a { text-decoration: none; color: var(--muted); }
 nav a:hover, .site-footer a:hover { color: var(--text); text-decoration: underline; }
 
+.header-inner { flex-wrap: wrap; gap: .7rem 1rem; padding-block: .75rem; }
+.header-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1.4rem; }
+.language-switch {
+  display: inline-flex;
+  border: 1px solid var(--stroke);
+  border-radius: .45rem;
+  padding: .18rem;
+  gap: .15rem;
+}
+.language-switch[hidden] { display: none; }
+.language-switch button {
+  min-height: 2rem;
+  padding-inline: .6rem;
+  border: 0;
+  border-radius: .28rem;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font: inherit;
+  font-size: .875rem;
+}
+.language-switch button:hover { color: var(--text); }
+.language-switch button[aria-pressed="true"] {
+  background: var(--stroke);
+  color: var(--text);
+}
+.language-switch button:focus-visible { outline: 2px solid #efc6ff; outline-offset: 2px; }
+
 .hero {
   display: grid;
   grid-template-columns: minmax(19rem, .7fr) minmax(0, 1.18fr);
@@ -47,6 +75,7 @@ nav a:hover, .site-footer a:hover { color: var(--text); text-decoration: underli
 }
 h1, h2 { margin: 0; line-height: 1.18; }
 h1 { font-size: clamp(2.65rem, 4.7vw, 4.7rem); letter-spacing: -.07em; }
+html:lang(en) h1 { font-size: clamp(2.25rem, 3.7vw, 3.5rem); letter-spacing: -.05em; }
 h2 { font-size: clamp(1.7rem, 3vw, 2.55rem); letter-spacing: -.04em; }
 p { margin: 1rem 0 0; color: var(--muted); }
 .hero-copy > p:first-of-type { max-width: 28rem; font-size: 1.08rem; }

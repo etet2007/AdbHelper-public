@@ -3,53 +3,60 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="下载 AdbHelper 桌面工具，通过 USB 或无线 ADB 安装 APK、查看 Logcat、分析内存和管理应用文件。">
-  <title>AdbHelper · Android 调试桌面工具</title>
+  <meta name="description" data-en-content="Download AdbHelper to install APKs, view Logcat, analyze memory, and manage app files over USB or wireless ADB." content="下载 AdbHelper 桌面工具，通过 USB 或无线 ADB 安装 APK、查看 Logcat、分析内存和管理应用文件。">
+  <title data-en="AdbHelper · Android Debugging Tool">AdbHelper · Android 调试桌面工具</title>
   <link rel="stylesheet" href="style.css">
+  <script src="language.js" defer></script>
 </head>
 <body>
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="./">Adb<span>Helper</span></a>
-      <nav aria-label="站点导航">
-        <a href="#screenshots">界面</a>
-        <a href="#install">安装</a>
-        <a href="https://github.com/etet2007/AdbHelper-public">GitHub</a>
-      </nav>
+      <div class="header-actions">
+        <nav aria-label="站点导航" data-en-aria-label="Site navigation">
+          <a href="#screenshots" data-en="Screenshots">界面</a>
+          <a href="#install" data-en="Installation">安装</a>
+          <a href="https://github.com/etet2007/AdbHelper-public">GitHub</a>
+        </nav>
+        <div class="language-switch" role="group" aria-label="页面语言" data-en-aria-label="Page language" hidden>
+          <button type="button" lang="zh-CN" data-language="zh-CN" aria-pressed="true">中文</button>
+          <button type="button" lang="en" data-language="en" aria-pressed="false">English</button>
+        </div>
+      </div>
     </div>
   </header>
 
   <main>
     <section class="wrap hero" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <h1 id="hero-title">Android 调试，<br>在桌面完成。</h1>
-        <p>通过 USB 或 Wi-Fi 连接设备，拖入 APK 即可安装。在同一个窗口查看 Logcat、分析内存和管理应用文件。</p>
+        <h1 id="hero-title"><span data-en="Android debugging">Android 调试，</span><br><span data-en="on your desktop.">在桌面完成。</span></h1>
+        <p data-en="Connect a device over USB or Wi-Fi and drag in an APK to install it. View Logcat, analyze memory, and manage app files in the same window.">通过 USB 或 Wi-Fi 连接设备，拖入 APK 即可安装。在同一个窗口查看 Logcat、分析内存和管理应用文件。</p>
         <div class="download-actions">
-          <a class="button primary" href="https://github.com/etet2007/AdbHelper-public/releases/download/v1.0.0/AdbHelper-1.0.0-macos-arm64.dmg">下载 Apple Silicon 版</a>
-          <a class="button secondary" href="https://github.com/etet2007/AdbHelper-public/releases/tag/v1.0.0">查看发行版</a>
+          <a class="button primary" href="https://github.com/etet2007/AdbHelper-public/releases/download/v1.0.0/AdbHelper-1.0.0-macos-arm64.dmg" data-en="Download for Apple Silicon">下载 Apple Silicon 版</a>
+          <a class="button secondary" href="https://github.com/etet2007/AdbHelper-public/releases/tag/v1.0.0" data-en="View release">查看发行版</a>
         </div>
         <p class="download-meta">macOS · v1.0.0 · DMG · 125 MiB</p>
       </div>
       <figure class="hero-image">
         <a href="assets/app-operations.webp">
-          <img src="assets/app-operations.webp" alt="AdbHelper 应用操作界面，顶部可选择设备和打开 WiFi 连接，左侧可进入性能、Logcat 和文件管理。" width="1600" height="924" fetchpriority="high">
+          <img src="assets/app-operations.webp" data-en-alt="AdbHelper app operations screen with device selection and Wi-Fi connection in the toolbar, and Performance, Logcat, and File manager in the sidebar." alt="AdbHelper 应用操作界面，顶部可选择设备和打开 WiFi 连接，左侧可进入性能、Logcat 和文件管理。" width="1600" height="924" fetchpriority="high">
         </a>
-        <figcaption>应用操作</figcaption>
+        <figcaption data-en="App operations">应用操作</figcaption>
       </figure>
     </section>
 
     <section class="section" id="screenshots" aria-labelledby="screenshots-title">
       <div class="wrap showcase">
         <div class="showcase-copy">
-          <h2 id="screenshots-title">查看应用性能</h2>
-          <p>记录内存峰值、导出堆转储并分析 HPROF。遇到应用崩溃或异常时，可切到 Logcat 筛选日志。</p>
-          <p>文件管理支持浏览应用存储、下载文件或文件夹，具体目录的访问范围取决于设备权限。</p>
+          <h2 id="screenshots-title" data-en="Monitor app performance">查看应用性能</h2>
+          <p data-en="Record peak memory usage, export heap dumps, and analyze HPROF files. Switch to Logcat to filter logs when an app crashes or behaves unexpectedly.">记录内存峰值、导出堆转储并分析 HPROF。遇到应用崩溃或异常时，可切到 Logcat 筛选日志。</p>
+          <p data-en="Browse app storage and download files or folders. Available directories depend on device permissions.">文件管理支持浏览应用存储、下载文件或文件夹，具体目录的访问范围取决于设备权限。</p>
         </div>
         <figure>
           <a href="assets/performance.webp">
-            <img src="assets/performance.webp" alt="AdbHelper 性能工具界面，提供内存记录、堆转储、HPROF 分析和电量统计。" width="1600" height="924" loading="lazy">
+            <img src="assets/performance.webp" data-en-alt="AdbHelper performance screen with memory recording, heap dumps, HPROF analysis, and battery statistics." alt="AdbHelper 性能工具界面，提供内存记录、堆转储、HPROF 分析和电量统计。" width="1600" height="924" loading="lazy">
           </a>
-          <figcaption>性能工具</figcaption>
+          <figcaption data-en="Performance tools">性能工具</figcaption>
         </figure>
       </div>
     </section>
@@ -57,20 +64,20 @@
     <section class="section installation" id="install" aria-labelledby="install-title">
       <div class="wrap install-layout">
         <div>
-          <h2 id="install-title">安装与连接</h2>
-          <p>发行版适用于搭载 Apple 芯片的 Mac。Intel Mac、Windows 和 Linux 可参照 README 从源码构建。</p>
+          <h2 id="install-title" data-en="Install and connect">安装与连接</h2>
+          <p data-en="The release runs on Macs with Apple Silicon. For Intel Macs, Windows, and Linux, see the README for build instructions.">发行版适用于搭载 Apple 芯片的 Mac。Intel Mac、Windows 和 Linux 可参照 README 从源码构建。</p>
           <ul class="text-links">
-            <li><a href="https://github.com/etet2007/AdbHelper-public/releases/download/v1.0.0/AdbHelper-1.0.0-macos-arm64.dmg.sha256">下载 SHA-256 校验文件</a></li>
-            <li><a href="https://github.com/etet2007/AdbHelper-public/tree/public-release#从源码运行">查看源码构建说明</a></li>
+            <li><a href="https://github.com/etet2007/AdbHelper-public/releases/download/v1.0.0/AdbHelper-1.0.0-macos-arm64.dmg.sha256" data-en="Download SHA-256 checksum">下载 SHA-256 校验文件</a></li>
+            <li><a href="https://github.com/etet2007/AdbHelper-public/tree/public-release#从源码运行" data-en="Build from source">查看源码构建说明</a></li>
           </ul>
         </div>
         <div>
           <ol class="steps">
-            <li>打开 DMG，将 AdbHelper 拖入「应用程序」。</li>
-            <li>安装 Android SDK Platform-Tools，将 <code>adb</code> 加入 PATH，并在终端运行 <code>adb version</code> 检查。<a href="https://developer.android.com/tools/releases/platform-tools">下载 Platform-Tools</a></li>
-            <li>手机启用 USB 调试后连接电脑。Android 11 及以上也可从系统「无线调试」页面扫码配对。</li>
+            <li data-en="Open the DMG and drag AdbHelper into Applications.">打开 DMG，将 AdbHelper 拖入「应用程序」。</li>
+            <li><span data-en="Install Android SDK Platform-Tools, add ">安装 Android SDK Platform-Tools，将 </span><code>adb</code><span data-en=" to your PATH, and run "> 加入 PATH，并在终端运行 </span><code>adb version</code><span data-en=" in Terminal to verify the setup. "> 检查。</span><a href="https://developer.android.com/tools/releases/platform-tools" data-en="Download Platform-Tools">下载 Platform-Tools</a></li>
+            <li data-en="Enable USB debugging on your phone and connect it to your computer. On Android 11 or later, you can also scan a QR code from the system Wireless debugging screen.">手机启用 USB 调试后连接电脑。Android 11 及以上也可从系统「无线调试」页面扫码配对。</li>
           </ol>
-          <p class="note">当前 DMG 尚未经过 Apple 公证，首次打开时 macOS 可能提示无法验证开发者。<a href="https://support.apple.com/zh-cn/102445">查看 Apple 的说明</a></p>
+          <p class="note"><span data-en="Apple has yet to notarize this DMG. When you first open the app, macOS may say it cannot verify the developer. ">当前 DMG 尚未经过 Apple 公证，首次打开时 macOS 可能提示无法验证开发者。</span><a href="https://support.apple.com/zh-cn/102445" data-en-href="https://support.apple.com/en-us/102445" data-en="See Apple’s instructions">查看 Apple 的说明</a></p>
         </div>
       </div>
     </section>
@@ -79,7 +86,7 @@
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <span>AdbHelper</span>
-      <a href="https://github.com/etet2007/AdbHelper-public/issues">反馈问题</a>
+      <a href="https://github.com/etet2007/AdbHelper-public/issues" data-en="Report an issue">反馈问题</a>
     </div>
   </footer>
 </body>
